@@ -3,6 +3,7 @@
    *  Środowisko pracy, podstawy programowania, pierwszy program
    * komentarze, strumień wyjścia, przestrzeń nazw std, strumień wejścia
    * [dane](https://github.com/kalinosia/cpp0x/wiki/Dane)
+   * [[dane|Dane]]
    * operacje matematyczne, logiczne, pętla if, swich
 2. [Poziom 2](https://cpp0x.pl/kursy/Kurs-C++/Poziom-2/345)
 3. [referencje, obiektowe, pętle, tekst](https://cpp0x.pl/kursy/Kurs-C++/Poziom-3/346)
