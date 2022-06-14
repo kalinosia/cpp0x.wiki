@@ -1,3 +1,5 @@
+## Co to jest i odczytywanie
+
 Wskaźnik jest zmienną, która przechowuje adres innej zmiennej.
 
 ```
