@@ -49,13 +49,13 @@ typ_zwracanej_wartosci nazwa_funkcji( typ_argumentu_1 nazwa_argumentu_1 /*,...*/
     return zwracana_wartosc;
 }
 ```
-** Każda funkcja posiada trzy własności:
+**Każda funkcja posiada trzy własności:**
 
-*    zwraca dane (lub nie jeśli tego nie chcemy);
-*    posiada swoją nazwę;
-*    może posiadać dowolną liczbę argumentów wejściowych (lub może nie mieć żadnego, jeśli tego nie chcemy).**
+*    _zwraca dane (lub nie jeśli tego nie chcemy);_
+*    _posiada swoją nazwę;_
+*    _może posiadać dowolną liczbę argumentów wejściowych (lub może nie mieć żadnego, jeśli tego nie chcemy)._
 
-Zmienne wewnątrz funkcji, czyli zasięg widzenia zmiennych - Zmienne, które zostały utworzone w funkcji są zmiennymi tymczasowymi.
+**Zmienne wewnątrz funkcji, czyli zasięg widzenia zmiennych - Zmienne, które zostały utworzone w funkcji są zmiennymi tymczasowymi.**
 
 ### [18. Tablice jednowymiarowe](https://cpp0x.pl/kursy/292) 
 > Jednowymiarowe tablice zmiennych.
@@ -63,17 +63,24 @@ Zmienne wewnątrz funkcji, czyli zasięg widzenia zmiennych - Zmienne, które zo
 Tworzenie: 
 `typ_zmiennej nazwa_zmiennej[ liczba_elementow ];`
 
-**#####Uwaga!
-Tworząc tablicę za pomocą powyższego zapisu należy pamiętać, że liczba_elementow musi być wartością stałą, która będzie znana w chwili kompilacji programu. Oznacza to, że użytkownik nie może określać rozmiaru tablicy w trakcie działania aplikacji (wspomniane ograniczenie dotyczy tylko i wyłącznie tablicy tworzonej w powyższy sposób). Poniższy kod prezentuje nieprawidłowe tworzenie tablicy, którego nie można stosować w kodzie.
+**Uwaga!**
+**Tworząc tablicę za pomocą powyższego zapisu należy pamiętać, że liczba_elementow musi być wartością stałą, która będzie znana w chwili kompilacji programu. Oznacza to, że użytkownik nie może określać rozmiaru tablicy w trakcie działania aplikacji (wspomniane ograniczenie dotyczy tylko i wyłącznie tablicy tworzonej w powyższy sposób). Poniższy kod prezentuje nieprawidłowe tworzenie tablicy, którego nie można stosować w kodzie.**
 ```C++
 //UWAGA! Ten przykład pokazuje jak NIE NALEŻY tworzyć tablicy.
 int iloscElementow;
 std::cin >> iloscElementow;
 int tablica[ iloscElementow ]; //TEN ZAPIS JEST NIEPRAWIDŁOWY! Nie można używać zmiennej do tworzenia tablicy. Można użyć natomiast stałej.
 ```
-Wiedz również, że w dalszej części kursu poznasz znacznie ciekawsze metody tworzenia tablic, w tym również takich, których rozmiar będzie mógł być określany przez użytkownika w trakcie działania aplikacji.**
 
+**Uwaga!
+Wychodząc poza zakres tablicy narażasz się na błąd krytyczny aplikacji. Pamiętaj więc, aby zwracać szczególną uwagę na indeksy jakie ustawiasz odwołując się do elementu tablicy.**
 
+```c++
+    int tab[4]={2,32,43,56};
+    cout<<tab[0]<<endl; //->2
+    cout<<tab<<endl;  //->0x7ffdaa0716f0 ADRES! pierwszego elementu
+    cout<<tab<<endl;
+```
 ### [19. Przekazywanie tablic jednowymiarowych do funkcji](https://cpp0x.pl/kursy/324) 
 > Niniejszy rozdział pokazuje podstawowe techniki przekazywania tablic jednowymiarowych do funkcji.
 
