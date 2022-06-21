@@ -1,7 +1,7 @@
-[15. Pętla do ... while](https://cpp0x.pl/kursy/18) 
-Rozdział 15. Omówienie pojęcia czym jest pętla, podkreślenie jej znaczenia oraz omówienie pętli do ... while.
+### [15. Pętla do ... while](https://cpp0x.pl/kursy/18) 
+>Omówienie pojęcia czym jest pętla, podkreślenie jej znaczenia oraz omówienie pętli do ... while.
 
-```
+```c++
 #include <iostream>
 int main()
 {
@@ -15,19 +15,75 @@ int main()
     return 0;
 }
 ```
-[16. Pseudolosowe liczby całkowite](https://cpp0x.pl/kursy/290) (lekcja)
-Rozdział 16. W lekcji omówiono w jaki sposób generuje się losowe liczby całkowite.
-[17. Funkcje - pierwsze starcie](https://cpp0x.pl/kursy/291) (lekcja)
-Rozdział 17. Co to są funkcje i jak się z nich korzysta.
-[18. Tablice jednowymiarowe](https://cpp0x.pl/kursy/292) (lekcja)
-Rozdział 18. Jednowymiarowe tablice zmiennych.
-[19. Przekazywanie tablic jednowymiarowych do funkcji](https://cpp0x.pl/kursy/324) (lekcja)
-Rozdział 19. Niniejszy rozdział pokazuje podstawowe techniki przekazywania tablic jednowymiarowych do funkcji.
-[20. Funkcje, a słowo kluczowe return](https://cpp0x.pl/kursy/339) (lekcja)
-Rozdział 20. Jak działa słowo kluczowe return w funkcjach i jakie są praktyczne zalety z właściwego używania wspomnianego słowa kluczowego.
-[21. Losowanie bez powtórzeń](https://cpp0x.pl/kursy/293) (lekcja)
-Rozdział 21. Losowanie liczb całkowitych bez powtórzeń.
-[22. Pętla for](https://cpp0x.pl/kursy/294) (lekcja)
-Rozdział 22. Omówienie pętli for
-.
+### [16. Pseudolosowe liczby całkowite](https://cpp0x.pl/kursy/290) 
+> W lekcji omówiono w jaki sposób generuje się losowe liczby całkowite.
+
+**Zapamiętaj!
+C/C++
+`srand( time( NULL ) );`
+Powyższą linijkę należy wywołać tylko raz na samym początku programu i od tego momentu możemy cieszyć się pseudolosowością liczb całkowitych w naszym programie.**
+
+`int wylosowana_liczba =( std::rand() % ile_liczb_w_przedziale ) + startowa_liczba;`
+
+```c++
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+int main()
+{
+    srand( time( NULL ) );
+    std::cout << "Wylosowanie pierwsze: " <<(( std::rand() % 50 ) + 7 ) << std::endl;
+    int liczba =( std::rand() % 50 ) + 7;
+    std::cout << "Wylosowanie drugie: " << liczba << std::endl;
+    liczba =( std::rand() % 50 ) + 7;
+    std::cout << "Wylosowanie trzecie: " << liczba << std::endl;
+    return 0;
+}
+```
+### [17. Funkcje - pierwsze starcie](https://cpp0x.pl/kursy/291) 
+> Co to są funkcje i jak się z nich korzysta.
+
+```
+typ_zwracanej_wartosci nazwa_funkcji( typ_argumentu_1 nazwa_argumentu_1 /*,...*/, typ_argumentu_n nazwa_argumentu_n )
+{
+    return zwracana_wartosc;
+}
+```
+** Każda funkcja posiada trzy własności:
+
+*    zwraca dane (lub nie jeśli tego nie chcemy);
+*    posiada swoją nazwę;
+*    może posiadać dowolną liczbę argumentów wejściowych (lub może nie mieć żadnego, jeśli tego nie chcemy).**
+
+Zmienne wewnątrz funkcji, czyli zasięg widzenia zmiennych - Zmienne, które zostały utworzone w funkcji są zmiennymi tymczasowymi.
+
+### [18. Tablice jednowymiarowe](https://cpp0x.pl/kursy/292) 
+> Jednowymiarowe tablice zmiennych.
+
+Tworzenie: 
+`typ_zmiennej nazwa_zmiennej[ liczba_elementow ];`
+
+**#####Uwaga!
+Tworząc tablicę za pomocą powyższego zapisu należy pamiętać, że liczba_elementow musi być wartością stałą, która będzie znana w chwili kompilacji programu. Oznacza to, że użytkownik nie może określać rozmiaru tablicy w trakcie działania aplikacji (wspomniane ograniczenie dotyczy tylko i wyłącznie tablicy tworzonej w powyższy sposób). Poniższy kod prezentuje nieprawidłowe tworzenie tablicy, którego nie można stosować w kodzie.
+```C++
+//UWAGA! Ten przykład pokazuje jak NIE NALEŻY tworzyć tablicy.
+int iloscElementow;
+std::cin >> iloscElementow;
+int tablica[ iloscElementow ]; //TEN ZAPIS JEST NIEPRAWIDŁOWY! Nie można używać zmiennej do tworzenia tablicy. Można użyć natomiast stałej.
+```
+Wiedz również, że w dalszej części kursu poznasz znacznie ciekawsze metody tworzenia tablic, w tym również takich, których rozmiar będzie mógł być określany przez użytkownika w trakcie działania aplikacji.**
+
+
+### [19. Przekazywanie tablic jednowymiarowych do funkcji](https://cpp0x.pl/kursy/324) 
+> Niniejszy rozdział pokazuje podstawowe techniki przekazywania tablic jednowymiarowych do funkcji.
+
+### [20. Funkcje, a słowo kluczowe return](https://cpp0x.pl/kursy/339) (lekcja)
+> Jak działa słowo kluczowe return w funkcjach i jakie są praktyczne zalety z właściwego używania wspomnianego słowa kluczowego.
+
+###[21. Losowanie bez powtórzeń](https://cpp0x.pl/kursy/293) 
+> Losowanie liczb całkowitych bez powtórzeń.
+
+###[22. Pętla for](https://cpp0x.pl/kursy/294) 
+> Omówienie pętli for
+
 
