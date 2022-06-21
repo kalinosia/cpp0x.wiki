@@ -77,9 +77,12 @@ Wychodząc poza zakres tablicy narażasz się na błąd krytyczny aplikacji. Pam
 
 ```c++
     int tab[4]={2,32,43,56};
-    cout<<tab[0]<<endl; //->2
-    cout<<tab<<endl;  //->0x7ffdaa0716f0 ADRES! pierwszego elementu
-    cout<<tab<<endl;
+    cout<<tab[0]<<endl; // 2
+    cout<<tab<<endl;  // 0x7ffdaa0716f0 (ADRES! pierwszego elementu)
+    cout<<tab+1<<endl; // 0x7ffdaa0716f4 (adres drugiego)
+    cout<<*tab<<endl;  // 2 (pierwszy element)
+    cout<<*tab+1<<endl; // 3 (pierwszy element +1)
+    cout<<*(tab+1)<<endl; // 32 (drugi element)
 ```
 ### [19. Przekazywanie tablic jednowymiarowych do funkcji](https://cpp0x.pl/kursy/324) 
 > Niniejszy rozdział pokazuje podstawowe techniki przekazywania tablic jednowymiarowych do funkcji.
