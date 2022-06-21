@@ -114,4 +114,30 @@ Runtime polymorphism: This type of polymorphism is achieved by Function Overridi
 
 [Function overriding](https://www.geeksforgeeks.org/override-keyword-c/) on the other hand occurs when a derived class has a definition for one of the member functions of the base class. That base function is said to be overridden.
 
+![obraz](https://user-images.githubusercontent.com/57706343/174771731-58956ee0-b823-46d8-a2d4-f8d15ef0abba.png)
+
+The main difference between compile-time and runtime polymorphism is provided below:
+<html><body>
+<!--StartFragment-->
+
+Compile-time polymorphism | Run time polymorphism
+-- | --
+In this method, we would come to know at compile time which method will be called. And the call is resolved by the compiler. | In this method, we come to know at run time which method will be called. The call is not resolved by the compiler.
+It provides fast execution because it is known at the compile time. | It provides slow execution compared to compile-time polymorphism because it is known at the run time.
+It is achieved by function overloading and operator overloading. | It can be achieved by virtual functions and pointers.
+Example - int add(int a, int b){       return a+b; } int add(int a, int b, int c){       return a+b+c; }  int main(){     cout<<add(2,3)<<endl;     cout<<add(2,3,4)<<endl;        return 0; } | Example - class A{      public:           virtual void fun(){                cout<<"base ";           } }; class B: public A{      public:           void fun(){                cout<<"derived ";           } }; int main(){      A *a=new B;      a->fun();       return 0; }
+
+<!--EndFragment-->
+</body>
+</html>
+
+
+## 7. Explain constructor in C++
+
+The constructor is a member function that is executed automatically whenever an object is created. Constructors have the same name as the class of which they are members so that compiler knows that the member function is a constructor. And no return type is used for constructors.
+
+
+## 8. Tell me about virtual function
+
+Virtual function is a member function in the base class that you redefine in a derived class. A virtual function is declared using the virtual keyword. When the function is made virtual, C++ determines which function is to be invoked at the runtime based on the type of the object pointed by the base class pointer.
 
