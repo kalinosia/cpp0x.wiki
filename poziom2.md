@@ -102,7 +102,7 @@ void sposob_3( int * tablica );
 
 **Słowo kluczowe return w funkcjach niezwracających wartości**
 _ Słowo kluczowe return może występować w takich funkcjach. Pełni ono taką samą rolę jak w funkcjach, które zwracają wartość z tą różnicą, że wartości żadnej nie zwraca. Skoro funkcja nie zwraca żadnej wartości to i za słowem kluczowym return również nie umieszczamy żadnej wartości._
-```
+```c++
 void wyswietl( int tablica[], int ile )
 {
     if( ile <= 0 )
@@ -120,12 +120,60 @@ void wyswietl( int tablica[], int ile )
    
     std::cout << std::endl;
 }
+```
+**Pamiętaj, że funkcja, która zwraca wartość musi zwracać ją zawsze.**
+
+Jeżeli mamy słowo `return` w funkcji ale nie dla wszystkich warunków pojawi się ostrzeżenie nie błąd.  Ostrzeżenie to informuje, że funkcja nie uwzględnia wszystkich możliwych ścieżek przejścia, co w konsekwencji może dla pewnych danych spowodować niezdefiniowane zachowanie kodu. 
 
 ### [21. Losowanie bez powtórzeń](https://cpp0x.pl/kursy/293) 
 > Losowanie liczb całkowitych bez powtórzeń.
 
+    1. Losuję liczbę z przedziału który mnie interesuje;
+    2. Sprawdzam, czy wylosowana liczba przypadkiem wcześniej już nie padła;
+    3. Jeżeli wylosowana liczba nie padła zapisuję ją do puli liczb wylosowanych i zwiększam liczbę wylosowanych liczb.
+    4. Jeżeli wylosowana liczba padła wracam do kroku 1.
+    5. Sprawdzam, czy wylosowałem już tyle liczb ile potrzebuję. Jeżeli nie - przechodzę do punktu 1.
 
 ### [22. Pętla for](https://cpp0x.pl/kursy/294) 
 > Omówienie pętli for
 
+```
+int i;
+for( i = 1; i <= 10; i++ )
+{
+    //Powtarzany blok instrukcji
+}
+```
+```
+int i;
+for( i = 1; i <= 10; i++ )
+     jedna_powtarzana_instrukcja;
+```
+```
+for( int i = 1; i <= 10; i++ ) //i+=2
+{
+    //Powtarzany blok instrukcji
+}
+```
+```c++11
+// initialize an int array
+int num[3] = {1, 2, 3};
+
+// use of ranged for loop
+for (int var : num) {
+    // code
+}
+```
+```
+// access memory location of elements of num
+for (int &var : num) {
+    // code
+}
+```
+```
+// collection is not modified in the loop
+for (const int &var : num) {
+    // code
+}
+```
 
