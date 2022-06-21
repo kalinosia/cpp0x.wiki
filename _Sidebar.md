@@ -10,5 +10,8 @@
 * GeeksforGeeks C++
 * W3schools C++
    * C++ Tuturial
-   * C++ Tuturial
+   * C++ Functions
+   * C++ Classes
+   * C++ How To
+   * C++ Examples
  
