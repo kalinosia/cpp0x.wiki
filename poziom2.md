@@ -84,16 +84,48 @@ Wychodząc poza zakres tablicy narażasz się na błąd krytyczny aplikacji. Pam
     cout<<*tab+1<<endl; // 3 (pierwszy element +1)
     cout<<*(tab+1)<<endl; // 32 (drugi element)
 ```
+
 ### [19. Przekazywanie tablic jednowymiarowych do funkcji](https://cpp0x.pl/kursy/324) 
 > Niniejszy rozdział pokazuje podstawowe techniki przekazywania tablic jednowymiarowych do funkcji.
 
-### [20. Funkcje, a słowo kluczowe return](https://cpp0x.pl/kursy/339) (lekcja)
+```C++
+void sposob_1( int tablica[ 123 ] ); // gdzie 123 to liczba elementów w tablicy
+void sposob_2( int tablica[] );
+void sposob_3( int * tablica );
+```
+**Kompilator wszystkie omówione zapisy zinterpretuje jako wskaźnik. Wskaźnik w rzeczywistości jest liczbą, która wskazuje na pierwszą komórkę pamięci zawierającą dane.**
+
+ **Tablice przekazywane do funkcji nigdy nie są kopiowane. Oznacza to, że w funkcji masz bezpośredni dostęp do danych, które znajdują się w tablicy. Modyfikacja danych jest globalna, bowiem pracujesz na oryginalnych danych tablicy, która została przekazana do funkcji!!!**
+
+### [20. Funkcje, a słowo kluczowe return](https://cpp0x.pl/kursy/339) 
 > Jak działa słowo kluczowe return w funkcjach i jakie są praktyczne zalety z właściwego używania wspomnianego słowa kluczowego.
 
-###[21. Losowanie bez powtórzeń](https://cpp0x.pl/kursy/293) 
+**Słowo kluczowe return w funkcjach niezwracających wartości**
+_ Słowo kluczowe return może występować w takich funkcjach. Pełni ono taką samą rolę jak w funkcjach, które zwracają wartość z tą różnicą, że wartości żadnej nie zwraca. Skoro funkcja nie zwraca żadnej wartości to i za słowem kluczowym return również nie umieszczamy żadnej wartości._
+```
+void wyswietl( int tablica[], int ile )
+{
+    if( ile <= 0 )
+    {
+        std::cout << "Tablica jest pusta." << std::endl;
+        return;
+    } //if
+   
+    int i = 0;
+    do
+    {
+        std::cout << tablica[ i ] << ", ";
+        i++;
+    } while( i < ile );
+   
+    std::cout << std::endl;
+}
+
+### [21. Losowanie bez powtórzeń](https://cpp0x.pl/kursy/293) 
 > Losowanie liczb całkowitych bez powtórzeń.
 
-###[22. Pętla for](https://cpp0x.pl/kursy/294) 
+
+### [22. Pętla for](https://cpp0x.pl/kursy/294) 
 > Omówienie pętli for
 
 
