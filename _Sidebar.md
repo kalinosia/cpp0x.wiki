@@ -1,5 +1,5 @@
 0. Wszystkie strony
-1. [Poziom 1 - cpp0x.pl](https://cpp0x.pl/kursy/Kurs-C++/Poziom-1/24)
+1. [[Poziom 1  |poziom1]] [/cpp0x.pl](https://cpp0x.pl/kursy/Kurs-C++/Poziom-1/24)
    *  Środowisko pracy, podstawy programowania, pierwszy program
    * komentarze, strumień wyjścia, przestrzeń nazw std, strumień wejścia
    * [[dane|Dane]]
